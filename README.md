@@ -15,3 +15,7 @@ Downloading or cloning this repository
 3. Select your goal, available time, and equipment
 4. Generate your workout
 5. Complete the exercises to track your progress
+
+TRY HERE!
+
+https://1tzann.github.io/HomeFit/
