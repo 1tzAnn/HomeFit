@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HomeFit</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main class="app">
+
+    <!-- HOME -->
+    <section id="home" class="screen active">
+
+        <nav>
+            <div class="logo">Home<span>Fit</span></div>
+
+            <button class="nav-progress" onclick="showScreen('progress')">
+                Progress
+            </button>
+        </nav>
+
+        <div class="hero">
+            <p class="eyebrow">YOUR FITNESS • YOUR HOME</p>
+
+            <h1>
+                Move better.<br>
+                <span>Feel better.</span>
+            </h1>
+
+            <p class="description">
+                Personalized workouts built around your goals,
+                your time, and what you have at home.
+            </p>
+
+            <button class="primary-button" onclick="showScreen('setup')">
+                Create Workout →
+            </button>
+        </div>
+
+        <div class="quick-stats">
+
+            <div class="stat-card">
+                <span>🔥</span>
+                <strong id="homeWorkoutCount">0</strong>
+                <small>Workouts</small>
+            </div>
+
+            <div class="stat-card">
+                <span>⏱️</span>
+                <strong id="homeMinutes">0</strong>
+                <small>Minutes</small>
+            </div>
+
+            <div class="stat-card">
+                <span>🎯</span>
+                <strong id="homeGoal">—</strong>
+                <small>Last Goal</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SETUP -->
+    <section id="setup" class="screen">
+
+        <button class="back-button" onclick="showScreen('home')">
+            ← Home
+        </button>
+
+        <div class="screen-header">
+            <p class="eyebrow">CREATE YOUR WORKOUT</p>
+            <h2>What works for you?</h2>
+            <p>We'll build a workout around your choices.</p>
+        </div>
+
+
+        <div class="selection-section">
+
+            <h3>What's your goal?</h3>
+
+            <div class="option-grid">
+
+                <button class="selection-card goal-option"
+                        data-goal="strength"
+                        onclick="selectGoal('strength')">
+
+                    <span class="option-icon">💪</span>
+                    <strong>Strength</strong>
+                    <small>Build strength</small>
+
+                </button>
+
+                <button class="selection-card goal-option"
+                        data-goal="cardio"
+                        onclick="selectGoal('cardio')">
+
+                    <span class="option-icon">❤️</span>
+                    <strong>Cardio</strong>
+                    <small>Get moving</small>
+
+                </button>
+
+                <button class="selection-card goal-option"
+                        data-goal="mobility"
+                        onclick="selectGoal('mobility')">
+
+                    <span class="option-icon">🧘</span>
+                    <strong>Mobility</strong>
+                    <small>Move comfortably</small>
+
+                </button>
+
+            </div>
+        </div>
+
+
+        <div class="selection-section">
+
+            <h3>How much time do you have?</h3>
+
+            <div class="option-grid three">
+
+                <button class="selection-card time-option"
+                        data-time="10"
+                        onclick="selectTime(10)">
+
+                    <strong>10</strong>
+                    <small>minutes</small>
+
+                </button>
+
+                <button class="selection-card time-option"
+                        data-time="20"
+                        onclick="selectTime(20)">
+
+                    <strong>20</strong>
+                    <small>minutes</small>
+
+                </button>
+
+                <button class="selection-card time-option"
+                        data-time="30"
+                        onclick="selectTime(30)">
+
+                    <strong>30</strong>
+                    <small>minutes</small>
+
+                </button>
+
+            </div>
+        </div>
+
+
+        <div class="selection-section">
+
+            <h3>What equipment do you have?</h3>
+
+            <div class="option-grid">
+
+                <button class="selection-card equipment-option"
+                        data-equipment="none"
+                        onclick="selectEquipment('none')">
+
+                    <span class="option-icon">🏠</span>
+                    <strong>No Equipment</strong>
+                    <small>Bodyweight only</small>
+
+                </button>
+
+                <button class="selection-card equipment-option"
+                        data-equipment="dumbbells"
+                        onclick="selectEquipment('dumbbells')">
+
+                    <span class="option-icon">🏋️</span>
+                    <strong>Dumbbells</strong>
+                    <small>Free weights</small>
+
+                </button>
+
+                <button class="selection-card equipment-option"
+                        data-equipment="gym"
+                        onclick="selectEquipment('gym')">
+
+                    <span class="option-icon">🏢</span>
+                    <strong>Gym</strong>
+                    <small>Gym equipment</small>
+
+                </button>
+
+            </div>
+        </div>
+
+
+        <button id="generateButton"
+                class="primary-button full-width"
+                onclick="generateWorkout()"
+                disabled>
+
+            Choose Your Options
+
+        </button>
+
+    </section>
+
+
+    <!-- WORKOUT -->
+    <section id="workout" class="screen">
+
+        <button class="back-button" onclick="showScreen('setup')">
+            ← Change Workout
+        </button>
+
+        <div class="screen-header">
+            <p class="eyebrow">YOUR HOMEFIT PLAN</p>
+            <h2>Let's get moving.</h2>
+            <p id="workoutSummary"></p>
+        </div>
+
+        <div id="workoutList" class="workout-list"></div>
+
+        <button id="finishButton"
+                class="primary-button full-width"
+                onclick="finishWorkout()"
+                disabled>
+
+            Complete All Exercises
+
+        </button>
+
+    </section>
+
+
+    <!-- PROGRESS -->
+    <section id="progress" class="screen">
+
+        <button class="back-button" onclick="showScreen('home')">
+            ← Home
+        </button>
+
+        <div class="screen-header">
+            <p class="eyebrow">YOUR PROGRESS</p>
+            <h2>Keep building.</h2>
+            <p>See how consistently you've been moving.</p>
+        </div>
+
+
+        <div class="progress-stats">
+
+            <div class="big-stat">
+                <strong id="progressWorkouts">0</strong>
+                <span>Workouts</span>
+            </div>
+
+            <div class="big-stat">
+                <strong id="progressMinutes">0</strong>
+                <span>Minutes</span>
+            </div>
+
+        </div>
+
+
+        <div class="chart-card">
+
+            <div class="chart-header">
+                <div>
+                    <h3>Weekly Activity</h3>
+                    <p>Workouts completed</p>
+                </div>
+            </div>
+
+            <div id="weeklyChart" class="bar-chart"></div>
+
+        </div>
+
+
+        <div class="chart-card">
+
+            <div class="chart-header">
+                <div>
+                    <h3>Workout Mix</h3>
+                    <p>Your most common goals</p>
+                </div>
+            </div>
+
+            <div id="goalChart" class="goal-chart"></div>
+
+        </div>
+
+
+        <button class="primary-button full-width"
+                onclick="showScreen('setup')">
+
+            Create Another Workout
+
+        </button>
+
+    </section>
+
+</main>
+
+
+<footer>
+    HomeFit • Built for movement at home
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
